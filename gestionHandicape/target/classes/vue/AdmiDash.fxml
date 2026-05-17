@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="900.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uir.ac.gestionhandicape.controllers.AdmiDashController">
+    <left>
+        <VBox prefWidth="220.0" style="-fx-background-color:#073566;">
+            <children>
+                <VBox alignment="CENTER" style="-fx-padding:28 16 20 16;">
+                    <children>
+                        <ImageView fitHeight="70.0" fitWidth="70.0" preserveRatio="true">
+                            <image>
+                                <Image url="@../img/UIR-logo.jpg" />
+                            </image>
+                        </ImageView>
+                    </children>
+                </VBox>
+                <VBox spacing="6.0" style="-fx-padding:10 12;">
+                    <children>
+                        <Button fx:id="btnDashboard" onAction="#handleDashboard" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:#ffffff;-fx-text-fill:#073566;-fx-font-weight:bold;-fx-alignment:CENTER_LEFT;" text="Tableau de bord" />
+                        <Button fx:id="btnReclamations" onAction="#handleReclamations" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Réclamations" />
+                        <Button fx:id="btnDemandes" onAction="#handleDemandes" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Demandes" />
+                        <Button fx:id="btnEtudiants" onAction="#handleEtudiants" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Étudiants" />
+                        <Button fx:id="btnStats" onAction="#handleStats" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Statistiques" />
+                        <Button fx:id="btnArchives" onAction="#handleArchives" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Archives" />
+                        <Button fx:id="btnCreer" onAction="#handleCreationCompte" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Créer compte" />
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS" />
+                <VBox style="-fx-padding:16 12 24 12;">
+                    <children>
+                        <Button fx:id="btnLogout" onAction="#handleLogout" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ff6b6b;-fx-font-weight:bold;-fx-alignment:CENTER_LEFT;" text="Déconnexion" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="16.0" style="-fx-background-color:#f5f6f8;-fx-padding:28;">
+            <children>
+                <Label style="-fx-text-fill:#073566;-fx-font-size:28px;-fx-font-weight:bold;" text="Tableau de bord" />
+                <HBox spacing="12.0">
+                    <children>
+                        <VBox prefWidth="150.0" spacing="6.0" style="-fx-background-color:#ffffff;-fx-padding:14;">
+                            <children>
+                                <Label style="-fx-text-fill:#666666;" text="Total" />
+                                <Label fx:id="totalLabel" style="-fx-text-fill:#073566;-fx-font-size:24px;-fx-font-weight:bold;" text="0" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="150.0" spacing="6.0" style="-fx-background-color:#ffffff;-fx-padding:14;">
+                            <children>
+                                <Label style="-fx-text-fill:#666666;" text="En attente" />
+                                <Label fx:id="enAttenteLabel" style="-fx-text-fill:#073566;-fx-font-size:24px;-fx-font-weight:bold;" text="0" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="150.0" spacing="6.0" style="-fx-background-color:#ffffff;-fx-padding:14;">
+                            <children>
+                                <Label style="-fx-text-fill:#666666;" text="Traités" />
+                                <Label fx:id="traiteeLabel" style="-fx-text-fill:#073566;-fx-font-size:24px;-fx-font-weight:bold;" text="0" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="150.0" spacing="6.0" style="-fx-background-color:#ffffff;-fx-padding:14;">
+                            <children>
+                                <Label style="-fx-text-fill:#666666;" text="Rejetés" />
+                                <Label fx:id="rejeteeLabel" style="-fx-text-fill:#073566;-fx-font-size:24px;-fx-font-weight:bold;" text="0" />
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="150.0" spacing="6.0" style="-fx-background-color:#ffffff;-fx-padding:14;">
+                            <children>
+                                <Label style="-fx-text-fill:#666666;" text="Étudiants" />
+                                <Label fx:id="etudiantLabel" style="-fx-text-fill:#073566;-fx-font-size:24px;-fx-font-weight:bold;" text="0" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+                <VBox spacing="10.0" style="-fx-background-color:#ffffff;-fx-padding:18;">
+                    <children>
+                        <Label style="-fx-text-fill:#073566;-fx-font-size:16px;-fx-font-weight:bold;" text="Demandes de création de compte" />
+                        <ListView fx:id="demandesCreationList" prefHeight="130.0">
+                            <placeholder>
+                                <Label text="Aucune demande de création de compte." />
+                            </placeholder>
+                        </ListView>
+                        <Label style="-fx-text-fill:#073566;-fx-font-size:16px;-fx-font-weight:bold;" text="Réclamations récentes" />
+                        <TableView fx:id="reclamationsTable" prefHeight="566.0" prefWidth="788.0">
+                            <columns>
+                                <TableColumn fx:id="colId" prefWidth="60.0" text="#" />
+                                <TableColumn fx:id="colEtudiant" prefWidth="180.0" text="Étudiant" />
+                                <TableColumn fx:id="colType" prefWidth="210.0" text="Objet" />
+                                <TableColumn fx:id="colDate" prefWidth="140.0" text="Date" />
+                                <TableColumn fx:id="colStatut" prefWidth="120.0" text="Statut" />
+                                <TableColumn fx:id="colAction" prefWidth="100.0" text="Action" />
+                            </columns>
+                            <placeholder>
+                                <Label text="Aucune réclamation pour le moment." />
+                            </placeholder>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

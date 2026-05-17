@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="900.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uir.ac.gestionhandicape.controllers.AdminModifierEtudiantController">
+    <left>
+        <VBox prefHeight="900.0" prefWidth="220.0" style="-fx-background-color:#073566;">
+            <children>
+                <VBox alignment="CENTER" spacing="10.0" style="-fx-padding:30 20 20 20;">
+                    <children>
+                        <ImageView fitHeight="70.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../img/UIR-logo.jpg" />
+                            </image>
+                        </ImageView>
+                    </children>
+                </VBox>
+                <VBox spacing="4.0" style="-fx-padding:16 12 16 12;">
+                    <children>
+                        <Button onAction="#handleDashboard" prefHeight="42.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-font-size:13px;-fx-alignment:CENTER-LEFT;-fx-cursor:hand;" text="Tableau de bord" />
+                        <Button onAction="#handleReclamations" prefHeight="42.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-font-size:13px;-fx-alignment:CENTER-LEFT;-fx-cursor:hand;" text="Réclamations" />
+                        <Button onAction="#handleDemandes" prefHeight="42.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-font-size:13px;-fx-alignment:CENTER-LEFT;-fx-cursor:hand;" text="Demandes" />
+                        <Button onAction="#handleEtudiants" prefHeight="42.0" prefWidth="196.0" style="-fx-background-color:#ffffff;-fx-text-fill:#073566;-fx-font-size:13px;-fx-font-weight:bold;-fx-alignment:CENTER-LEFT;-fx-cursor:hand;" text="Étudiants" />
+                        <Button onAction="#handleStats" prefHeight="42.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-font-size:13px;-fx-alignment:CENTER-LEFT;-fx-cursor:hand;" text="Statistiques" />
+                        <Button onAction="#handleArchives" prefHeight="42.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-font-size:13px;-fx-alignment:CENTER-LEFT;-fx-cursor:hand;" text="Archives" />
+                        <Button onAction="#handleComptes" prefHeight="42.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-font-size:13px;-fx-alignment:CENTER-LEFT;-fx-cursor:hand;" text="Créer compte" />
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS" />
+                <VBox style="-fx-padding:16 12 24 12;">
+                    <children>
+                        <Button onAction="#handleLogout" prefHeight="42.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ff6b6b;-fx-font-size:13px;-fx-font-weight:bold;-fx-alignment:CENTER-LEFT;-fx-cursor:hand;" text="Déconnexion" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <VBox prefHeight="900.0" prefWidth="880.0" spacing="16.0" style="-fx-background-color:#f5f6f8;">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </padding>
+            <children>
+                <VBox spacing="4.0">
+                    <children>
+                        <Text fill="#073566" text="Modifier un étudiant">
+                            <font>
+                                <Font name="DIN Condensed Bold" size="28.0" />
+                            </font>
+                        </Text>
+                    </children>
+                </VBox>
+                <GridPane hgap="16.0" maxWidth="650.0" style="-fx-background-color:#ffffff;" vgap="14.0">
+                    <padding>
+                        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+                    </padding>
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
+                    <children>
+                        <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <children>
+                                <Label style="-fx-font-size:13px;-fx-text-fill:#073566;-fx-font-weight:bold;" text="Numéro étudiant" />
+                                <TextField fx:id="numeroField" promptText="Numéro étudiant" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <children>
+                                <Label style="-fx-font-size:13px;-fx-text-fill:#073566;-fx-font-weight:bold;" text="Type de handicap" />
+                                <ComboBox fx:id="handicapCombo" maxWidth="Infinity" promptText="Type de handicap" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <children>
+                                <Label style="-fx-font-size:13px;-fx-text-fill:#073566;-fx-font-weight:bold;" text="Nom" />
+                                <TextField fx:id="nomField" promptText="Nom" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <children>
+                                <Label style="-fx-font-size:13px;-fx-text-fill:#073566;-fx-font-weight:bold;" text="Prénom" />
+                                <TextField fx:id="prenomField" promptText="Prénom" />
+                            </children>
+                        </VBox>
+                        <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2">
+                            <children>
+                                <Label style="-fx-font-size:13px;-fx-text-fill:#073566;-fx-font-weight:bold;" text="Adresse e-mail" />
+                                <TextField fx:id="emailField" promptText="Email" />
+                            </children>
+                        </VBox>
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3">
+                            <children>
+                                <Button onAction="#handleAnnuler" prefHeight="36.0" style="-fx-background-color:#ffffff;-fx-text-fill:#073566;-fx-font-weight:bold;-fx-border-color:#073566;-fx-cursor:hand;" text="Annuler" />
+                                <Button onAction="#handleSave" prefHeight="36.0" style="-fx-background-color:#073566;-fx-text-fill:#ffffff;-fx-font-weight:bold;-fx-cursor:hand;" text="Enregistrer" />
+                            </children>
+                        </HBox>
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

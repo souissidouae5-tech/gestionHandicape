@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="900.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uir.ac.gestionhandicape.controllers.EtudReclamationsController">
+    <left>
+        <VBox prefWidth="220.0" style="-fx-background-color:#073566;">
+            <children>
+                <VBox alignment="CENTER" style="-fx-padding:28 16 20 16;">
+                    <children>
+                        <ImageView fitHeight="70.0" fitWidth="70.0" preserveRatio="true">
+                            <image>
+                                <Image url="@../img/UIR-logo.jpg" />
+                            </image>
+                        </ImageView>
+                    </children>
+                </VBox>
+                <VBox spacing="6.0" style="-fx-padding:10 12;">
+                    <children>
+                        <Button onAction="#handleDashboard" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Accueil" />
+                        <Button fx:id="btnDemandes" onAction="#handleDemandes" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Demandes" />
+                        <Button onAction="#handleReclamations" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:#ffffff;-fx-text-fill:#073566;-fx-font-weight:bold;-fx-alignment:CENTER_LEFT;" text="Réclamations" />
+                        <Button fx:id="btnProfil" onAction="#handleProfil" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Profil" />
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS" />
+                <VBox style="-fx-padding:16 12 24 12;">
+                    <children>
+                        <Button onAction="#handleLogout" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ff6b6b;-fx-font-weight:bold;-fx-alignment:CENTER_LEFT;" text="Déconnexion" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="16.0" style="-fx-background-color:#f5f6f8;-fx-padding:28;">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label style="-fx-text-fill:#073566;-fx-font-size:28px;-fx-font-weight:bold;" text="Réclamations" HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleOpenForm" prefHeight="40.0" style="-fx-background-color:#073566;-fx-text-fill:#ffffff;-fx-font-weight:bold;" text="Nouvelle réclamation" />
+                    </children>
+                </HBox>
+                <VBox spacing="10.0" style="-fx-background-color:#ffffff;-fx-padding:18;">
+                    <children>
+                        <TableView fx:id="reclamationsTable" prefHeight="700.0">
+                            <columns>
+                                <TableColumn fx:id="colRef" prefWidth="90.0" text="Réf." />
+                                <TableColumn fx:id="colType" prefWidth="220.0" text="Objet" />
+                                <TableColumn fx:id="colDescription" prefWidth="310.0" text="Description" />
+                                <TableColumn fx:id="colDate" prefWidth="130.0" text="Date" />
+                                <TableColumn fx:id="colStatut" prefWidth="120.0" text="Statut" />
+                                <TableColumn fx:id="colActions" prefWidth="90.0" text="Action" />
+                            </columns>
+                            <placeholder>
+                                <Label text="Aucune réclamation." />
+                            </placeholder>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="900.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="uir.ac.gestionhandicape.controllers.ProfilController">
+    <left>
+        <VBox prefWidth="220.0" style="-fx-background-color:#073566;">
+            <children>
+                <VBox alignment="CENTER" style="-fx-padding:28 16 20 16;">
+                    <children>
+                        <ImageView fitHeight="70.0" fitWidth="70.0" preserveRatio="true">
+                            <image>
+                                <Image url="@../img/UIR-logo.jpg" />
+                            </image>
+                        </ImageView>
+                    </children>
+                </VBox>
+                <VBox spacing="6.0" style="-fx-padding:10 12;">
+                    <children>
+                        <Button onAction="#handleDashboard" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Accueil" />
+                        <Button onAction="#handleDemandes" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Demandes" />
+                        <Button onAction="#handleReclamations" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ffffff;-fx-alignment:CENTER_LEFT;" text="Réclamations" />
+                        <Button fx:id="btnProfil" onAction="#handleProfil" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:#ffffff;-fx-text-fill:#073566;-fx-font-weight:bold;-fx-alignment:CENTER_LEFT;" text="Profil" />
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS" />
+                <VBox style="-fx-padding:16 12 24 12;">
+                    <children>
+                        <Button onAction="#handleLogout" prefHeight="40.0" prefWidth="196.0" style="-fx-background-color:transparent;-fx-text-fill:#ff6b6b;-fx-font-weight:bold;-fx-alignment:CENTER_LEFT;" text="Déconnexion" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="16.0" style="-fx-background-color:#f5f6f8;-fx-padding:28;">
+            <children>
+                <Label style="-fx-text-fill:#073566;-fx-font-size:28px;-fx-font-weight:bold;" text="Profil" />
+                <VBox maxWidth="620.0" spacing="14.0" style="-fx-background-color:#ffffff;-fx-padding:22;">
+                    <children>
+                        <Label style="-fx-text-fill:#073566;-fx-font-weight:bold;" text="Nom" />
+                        <TextField fx:id="nomField" text="Benali" />
+                        <Label style="-fx-text-fill:#073566;-fx-font-weight:bold;" text="Prénom" />
+                        <TextField fx:id="prenomField" text="Amine" />
+                        <Label style="-fx-text-fill:#073566;-fx-font-weight:bold;" text="Email" />
+                        <TextField fx:id="emailField" text="amine.benali@uir.ac.ma" />
+                        <Label style="-fx-text-fill:#073566;-fx-font-weight:bold;" text="Téléphone" />
+                        <TextField fx:id="telephoneField" text="0600000000" />
+                        <HBox alignment="CENTER_RIGHT">
+                            <children>
+                                <Button fx:id="btnSaveProfile" onAction="#handleSaveProfile" prefHeight="38.0" style="-fx-background-color:#073566;-fx-text-fill:#ffffff;-fx-font-weight:bold;" text="Enregistrer" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
